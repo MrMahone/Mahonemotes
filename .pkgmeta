@@ -11,3 +11,4 @@ ignore:
   - package.sh
   - CURSEFORGE.md
   - README.md
+  - HISTORY.md

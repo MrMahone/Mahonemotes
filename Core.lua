@@ -2,7 +2,7 @@ local addonName, ns = ...
 local L = ns.L
 
 local defaults = {
-	radius = 130,
+	radius = 170,
 	deadzone = 40,
 	hold = 0.2,
 }
@@ -11,11 +11,10 @@ local function Print(msg)
 	print("|cffffd100Mahonemotes|r: " .. msg)
 end
 
+-- Der Rückgabewert von PerformEmote ist auch bei Erfolg oft false, deshalb keine Meldung
 function ns.PerformEmote(token)
 	if C_ChatInfo and C_ChatInfo.PerformEmote then
-		if C_ChatInfo.PerformEmote(token) == false then
-			Print(L.EMOTE_FAILED:format(token))
-		end
+		C_ChatInfo.PerformEmote(token)
 	elseif DoEmote then
 		DoEmote(token)
 	end
@@ -76,7 +75,7 @@ SlashCmdList.MAHONEMOTES = function(msg)
 	cmd = cmd:lower()
 	if cmd == "size" then
 		local r = tonumber(arg)
-		if r and r >= 80 and r <= 300 then
+		if r and r >= 140 and r <= 300 then
 			ns.db.radius = math.floor(r)
 			ns.Wheel:ApplyLayout()
 			Print(L.SIZE_SET:format(ns.db.radius))
@@ -104,6 +103,10 @@ events:SetScript("OnEvent", function(self, _, name)
 		return
 	end
 	MahonemotesDB = MahonemotesDB or {}
+	-- 0.3.0: alter Standardradius 130 ist für den Innenring zu klein
+	if MahonemotesDB.radius == 130 then
+		MahonemotesDB.radius = nil
+	end
 	ApplyDefaults(MahonemotesDB)
 	ns.db = MahonemotesDB
 	ns.Wheel:ApplyLayout()

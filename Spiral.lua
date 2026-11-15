@@ -20,6 +20,19 @@ function Spiral.Angle(dx, dy)
 	return a
 end
 
+-- Feld 1..n für einen Winkel, Feld 1 zentriert um 0°
+function Spiral.Sector(a, n)
+	local step = 360 / n
+	return math.floor((a + step / 2) / step) % n + 1
+end
+
+Spiral.INNER = 8
+
+function Spiral.InnerSlot(dx, dy)
+	return Spiral.Sector(Spiral.Angle(dx, dy), Spiral.INNER)
+end
+
+-- deadzone ist hier die Grenze zum Außenring: innen zählt nicht für die Spirale
 function Spiral.New(pages, deadzone)
 	return { pages = math.max(pages, 1), deadzone = deadzone or 40, page = 1 }
 end

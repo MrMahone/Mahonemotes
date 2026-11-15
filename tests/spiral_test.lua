@@ -40,10 +40,10 @@ eq("345° Seite", pointAt(345).page, 1)
 eq("330° Seite", pointAt(330).page, 1)
 
 -- Spirale: in 10°-Schritten drehen
-local function rotate(s, from, to)
+local function rotate(s, from, to, r)
 	local step = to > from and 10 or -10
 	for d = from, to, step do
-		Spiral.Update(s, vec(d))
+		Spiral.Update(s, vec(d, r))
 	end
 end
 
@@ -99,6 +99,32 @@ s = pointAt(0, 1)
 rotate(s, 0, 400)
 eq("eine Seite", s.page, 1)
 eq("eine Seite Feld", s.slot, 2)
+
+-- Innenring: 8 Sektoren à 45°, Feld 1 um 0°
+eq("innen 0°", Spiral.InnerSlot(vec(0)), 1)
+eq("innen 22.4°", Spiral.InnerSlot(vec(22.4)), 1)
+eq("innen 22.6°", Spiral.InnerSlot(vec(22.6)), 2)
+eq("innen 90°", Spiral.InnerSlot(vec(90)), 3)
+eq("innen 180°", Spiral.InnerSlot(vec(180)), 5)
+eq("innen 270°", Spiral.InnerSlot(vec(270)), 7)
+eq("innen 337.4°", Spiral.InnerSlot(vec(337.4)), 8)
+eq("innen 337.6°", Spiral.InnerSlot(vec(337.6)), 1)
+eq("Sector 12er", Spiral.Sector(165, 12), 7)
+
+-- Ringgrenze als Spiral-Totzone: Drehen im Innenring blättert nicht,
+-- Wechsel nach außen zeigt direkt und behält die Seite
+s = Spiral.New(3, 119)
+Spiral.Update(s, vec(0, 150))
+rotate(s, 0, 370, 150)
+eq("außen gedreht Seite", s.page, 2)
+for d = 10, 700, 10 do
+	Spiral.Update(s, vec(d, 80))
+end
+eq("innen gedreht Feld", s.slot, nil)
+eq("innen gedreht Seite", s.page, 2)
+Spiral.Update(s, vec(90, 150))
+eq("nach außen Seite", s.page, 2)
+eq("nach außen Feld", s.slot, 4)
 
 if failed > 0 then
 	print(failed .. " Test(s) fehlgeschlagen")

@@ -1,16 +1,20 @@
--- Feld 1 = 12 Uhr, dann im Uhrzeigersinn (Feld 4 = 3 Uhr, Feld 7 = 6 Uhr, Feld 10 = 9 Uhr).
--- Gegenüberliegende Felder sind Gegensätze, wo es sich anbietet.
+-- Feld 1 = 12 Uhr, dann im Uhrzeigersinn.
 -- Beschriftungen kommen aus Locale.lua (L.EMOTES[token]).
 local _, ns = ...
 
+-- Innenring: 8 feste Felder à 45° (N, NO, O, SO, S, SW, W, NW), Haltungen nach unten
+ns.Inner = { "BOW", "POINT", "DANCE", "BEG", "SIT", "SLEEP", "KNEEL", "SPIT" }
+
+-- Außenring: 12 Felder à 30° (Feld 4 = 3 Uhr, Feld 7 = 6 Uhr, Feld 10 = 9 Uhr), blättert per Spirale.
+-- Gegenüberliegende Felder sind Gegensätze, wo es sich anbietet.
 ns.Pages = {
 	{ -- Seite 1: Alltag
 		"HELLO", "THANK", "CHEER", "YES", "LAUGH", "WAVE",
-		"BYE", "APOLOGIZE", "CRY", "NO", "SIGH", "BOW",
+		"BYE", "APOLOGIZE", "CRY", "NO", "SIGH", "GREET",
 	},
 	{ -- Seite 2: Spaß
-		"DANCE", "FLEX", "ROAR", "APPLAUD", "KISS", "FLIRT",
-		"CHICKEN", "JOKE", "ROFL", "SHRUG", "SILLY", "SALUTE",
+		"HUG", "FLEX", "ROAR", "APPLAUD", "KISS", "FLIRT",
+		"CHICKEN", "JOKE", "ROFL", "SHRUG", "CONGRATULATE", "SALUTE",
 	},
 	{ -- Seite 3: Gruppe
 		"CHARGE", "FOLLOW", "INCOMING", "OPENFIRE", "HEALME", "OOM",
@@ -18,8 +22,13 @@ ns.Pages = {
 	},
 }
 
-for _, page in ipairs(ns.Pages) do
-	for i, token in ipairs(page) do
-		page[i] = { token = token, label = ns.L.EMOTES[token] or token }
+local function resolve(list)
+	for i, token in ipairs(list) do
+		list[i] = { token = token, label = ns.L.EMOTES[token] or token }
 	end
+end
+
+resolve(ns.Inner)
+for _, page in ipairs(ns.Pages) do
+	resolve(page)
 end
