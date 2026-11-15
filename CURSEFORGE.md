@@ -32,3 +32,7 @@ Works in combat (emotes are not protected actions). No dependencies, no librarie
 
 ## Deutsch
 Emote-Radialmenü: Taste halten, Maus in eine Richtung ziehen, loslassen. Innenring mit 8 Haltungen (Sitzen, Knien, Schlafen …), Außenring mit 12 Feldern à 30° pro Seite, oben Hallo, unten Tschüss. Im Uhrzeigersinn über 12 Uhr weiterdrehen (oder Mausrad) blättert zur nächsten Seite. Kurz tippen lässt das Rad offen, Klick wählt.
+
+---
+
+Enjoying Mahonemotes? [Buy me a coffee ☕](https://buymeacoffee.com/mcmahone)

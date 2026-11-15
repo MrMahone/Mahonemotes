@@ -10,4 +10,6 @@ Download: CurseForge (link follows after approval).
 - `./package.sh` – local zip in `dist/`
 - Release: bump `CHANGELOG.md`, then `git tag vX.Y.Z && git push --tags` – GitHub Actions builds and uploads via the BigWigs packager.
 
+Enjoying Mahonemotes? [Buy me a coffee ☕](https://buymeacoffee.com/mcmahone)
+
 License: MIT
