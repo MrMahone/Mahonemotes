@@ -1,5 +1,6 @@
 <Bindings>
-	<Binding name="MAHONEMOTES_WHEEL" header="MAHONEMOTES" runOnUp="true">
+	<!-- category = Name der Global mit dem Abschnittstitel (Locale.lua); header wird vom neuen UI nicht mehr genutzt -->
+	<Binding name="MAHONEMOTES_WHEEL" runOnUp="true" category="BINDING_HEADER_MAHONEMOTES">
 		Mahonemotes_OnKey(keystate)
 	</Binding>
 </Bindings>

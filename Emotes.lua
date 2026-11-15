@@ -2,8 +2,9 @@
 -- Beschriftungen kommen aus Locale.lua (L.EMOTES[token]).
 local _, ns = ...
 
--- Innenring: 8 feste Felder à 45° (N, NO, O, SO, S, SW, W, NW), Haltungen nach unten
-ns.Inner = { "BOW", "POINT", "DANCE", "BEG", "SIT", "SLEEP", "KNEEL", "SPIT" }
+-- Innenring: 8 feste Felder à 45° (N, NO, O, SO, S, SW, W, NW).
+-- Ruhehaltungen links (Knien, Sitzen, Schlafen), Tanzen gegenüber von Sitzen.
+ns.Inner = { "POINT", "BEG", "DANCE", "SPIT", "BOW", "KNEEL", "SIT", "SLEEP" }
 
 -- Außenring: 12 Felder à 30° (Feld 4 = 3 Uhr, Feld 7 = 6 Uhr, Feld 10 = 9 Uhr), blättert per Spirale.
 -- Gegenüberliegende Felder sind Gegensätze, wo es sich anbietet.

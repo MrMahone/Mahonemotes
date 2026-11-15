@@ -6,7 +6,7 @@ A radial emote menu inspired by console-style wheels. Hold a key, flick the mous
 ## How it works
 - Bind a key under **Key Bindings → Mahonemotes** (e.g. `Z`).
 - **Hold** the key: the wheel opens at your cursor.
-- **Move** the mouse a little: the **inner ring** has 8 stances (bow, point, dance, beg, sit, sleep, kneel, spit).
+- **Move** the mouse a little: the **inner ring** has 8 stances (point, beg, dance, spit, bow, kneel, sit, sleep).
 - **Move** further out: the **outer ring** has 12 emotes of 30° each. Up = *Hello*, down = *Bye*, right = *Yes*, left = *No*.
 - **Release** to perform the emote. Release in the center to cancel.
 - **Tap** the key instead: the wheel stays open, left-click (or press the key again) to choose, right-click or Escape to close.
