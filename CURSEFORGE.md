@@ -17,12 +17,21 @@ Keep rotating **clockwise past 12 o'clock** and the next page appears; rotate ba
 - Page 1 – everyday: hello, thanks, cheer, yes, laugh, wave, bye, sorry, cry, no, sigh, greet
 - Page 2 – fun: hug, flex, roar, applaud, kiss, flirt, chicken, joke, rofl, shrug, congrats, salute
 - Page 3 – group: charge, follow, incoming, open fire, heal me, oom, wait, help, flee, train, attack my target, good luck
+- Page 4 – expressions: question, curious, smile, shy, surprised, plead, talk, bored, angry, threaten, confused, gasp
+
+## Custom layout
+Put any emote on any slot. Slots are numbered from the top, clockwise (outer ring 1–12, inner ring 1–8).
+- `/memote set 2 5 question` – page 2, slot 5 becomes */question*
+- `/memote set inner 3 threaten` – inner ring, slot 3
+- `/memote set 2 5` – restore the default for that slot
+- `/memote list [page|inner]` – show the current layout
+- `/memote reset layout` – back to the default layout
 
 ## Commands
 - `/memote` – help
 - `/memote size <140-300>` – wheel radius
 - `/memote check` – verify emote tokens against your client
-- `/memote reset` – reset settings
+- `/memote reset` – reset all settings (size and layout)
 
 Works in combat (emotes are not protected actions). No dependencies, no libraries.
 
@@ -32,6 +41,8 @@ Works in combat (emotes are not protected actions). No dependencies, no librarie
 
 ## Deutsch
 Emote-Radialmenü: Taste halten, Maus in eine Richtung ziehen, loslassen. Innenring mit 8 Haltungen (Sitzen, Knien, Schlafen …), Außenring mit 12 Feldern à 30° pro Seite, oben Hallo, unten Tschüss. Im Uhrzeigersinn über 12 Uhr weiterdrehen (oder Mausrad) blättert zur nächsten Seite. Kurz tippen lässt das Rad offen, Klick wählt.
+
+Eigene Belegung: `/memote set <page|inner> <slot> <emote>`, z.B. `/memote set 2 5 question`. `/memote list` zeigt die Belegung, `/memote reset layout` stellt den Standard wieder her.
 
 ---
 

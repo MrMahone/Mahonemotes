@@ -55,16 +55,92 @@ local function CheckTokens()
 		return
 	end
 	local ok = true
-	for p, page in ipairs(ns.Pages) do
-		for s, e in ipairs(page) do
+	local function check(where, list)
+		for s, e in ipairs(list) do
 			if not known[e.token] then
 				ok = false
-				Print(L.CHECK_UNKNOWN:format(p, s, e.token))
+				Print(L.CHECK_UNKNOWN:format(where, s, e.token))
 			end
 		end
 	end
+	check(L.INNER, ns.Inner)
+	for p, page in ipairs(ns.Pages) do
+		check(L.PAGE_N:format(p), page)
+	end
 	if ok then
 		Print(L.CHECK_OK)
+	end
+end
+
+-- "inner"/"i" oder Seitenzahl + Feld -> Liste der Standardbelegung, Feld; nil bei ungültiger Angabe
+local function Target(where, slot)
+	slot = tonumber(slot)
+	local defaults
+	if where == "inner" or where == "i" then
+		defaults = ns.DefaultInner
+	else
+		defaults = ns.DefaultPages[tonumber(where) or 0]
+	end
+	if defaults and slot and defaults[slot] then
+		return defaults, slot
+	end
+end
+
+local function SetSlot(arg)
+	local where, slot, emote = arg:lower():match("^(%S+)%s+(%S+)%s*(%S*)$")
+	local defaults
+	if where then
+		defaults, slot = Target(where, slot)
+	end
+	if not defaults then
+		Print(L.SET_USAGE)
+		return
+	end
+	local token
+	if emote ~= "" then
+		token = ns.ResolveToken(emote)
+		if not token then
+			Print(L.SET_UNKNOWN:format(emote))
+			return
+		end
+	end
+	if token == defaults[slot] then
+		token = nil
+	end
+	local layout = ns.db.layout or {}
+	local list
+	if defaults == ns.DefaultInner then
+		layout.inner = layout.inner or {}
+		list = layout.inner
+	else
+		local p = tonumber(where)
+		layout.pages = layout.pages or {}
+		layout.pages[p] = layout.pages[p] or {}
+		list = layout.pages[p]
+	end
+	list[slot] = token
+	ns.db.layout = layout
+	ns.BuildLayout(layout)
+	local e = (defaults == ns.DefaultInner and ns.Inner or ns.Pages[tonumber(where)])[slot]
+	Print(L.SET_DONE:format(e.label, e.token))
+end
+
+local function ListLayout(arg)
+	local function show(title, list)
+		local parts = {}
+		for s, e in ipairs(list) do
+			parts[s] = s .. "=" .. e.label
+		end
+		Print(title .. ": " .. table.concat(parts, ", "))
+	end
+	arg = arg:lower()
+	if arg == "" or arg == "inner" or arg == "i" then
+		show(L.INNER, ns.Inner)
+	end
+	for p, page in ipairs(ns.Pages) do
+		if arg == "" or tonumber(arg) == p then
+			show(L.PAGE_N:format(p), page)
+		end
 	end
 end
 
@@ -84,9 +160,18 @@ SlashCmdList.MAHONEMOTES = function(msg)
 		end
 	elseif cmd == "check" then
 		CheckTokens()
+	elseif cmd == "set" then
+		SetSlot(arg)
+	elseif cmd == "list" then
+		ListLayout(arg)
+	elseif cmd == "reset" and arg:lower() == "layout" then
+		ns.db.layout = nil
+		ns.BuildLayout()
+		Print(L.RESET_LAYOUT)
 	elseif cmd == "reset" then
 		wipe(ns.db)
 		ApplyDefaults(ns.db)
+		ns.BuildLayout()
 		ns.Wheel:ApplyLayout()
 		Print(L.RESET)
 	else
@@ -109,6 +194,7 @@ events:SetScript("OnEvent", function(self, _, name)
 	end
 	ApplyDefaults(MahonemotesDB)
 	ns.db = MahonemotesDB
+	ns.BuildLayout(ns.db.layout)
 	ns.Wheel:ApplyLayout()
 	self:UnregisterEvent("ADDON_LOADED")
 end)
